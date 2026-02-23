@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Toy Store</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg,#1f1147,#a63d6f);
+  color: white;
+}
+
+header {
+  padding: 20px;
+  text-align: center;
+  font-size: 32px;
+  font-weight: bold;
+  background: rgba(0,0,0,0.6);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 25px;
+  padding: 30px;
+}
+
+.card {
+  background: rgba(0,0,0,0.6);
+  border-radius: 20px;
+  padding: 20px;
+  text-align: center;
+}
+
+.card img {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+}
+
+.card p {
+  font-size: 18px;
+}
+
+button {
+  border: none;
+  padding: 10px 18px;
+  border-radius: 25px;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 5px;
+}
+
+.add { background: orange; }
+.buy { background: #00b0ff; color: white; }
+
+.cart {
+  background: rgba(0,0,0,0.75);
+  padding: 25px;
+  margin: 20px;
+  border-radius: 20px;
+}
+
+.cart ul { list-style: none; margin: 15px 0; }
+
+.cart li { margin-bottom: 8px; }
+
+.qty-btn {
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: orange;
+  font-weight: bold;
+  margin: 0 5px;
+}
+
+.checkout {
+  width: 100%;
+  padding: 14px;
+  background: green;
+  color: white;
+  font-size: 18px;
+  border-radius: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<header>🧸 Toy Store</header>
+
+<div class="products" id="products"></div>
+
+<div class="cart">
+  <h2>🛒 Cart</h2>
+  <ul id="cartItems"></ul>
+  <h3>Total: ₹ <span id="total">0</span></h3>
+  <button class="checkout" onclick="checkout()">Proceed to Payment</button>
+</div>
+
+<script>
+const products = [
+  ["Teddy Bear",499,"https://img.sanishtech.com/u/45405899a6a4eb9aa4874b580e57c309.png"],
+  ["Toy Car",299,"https://img.sanishtech.com/u/59530013dfb48b2b5fa11562f8bcecc2.png"],
+  ["Doll",399,"https://img.sanishtech.com/u/9428fb20c7ffa8472d97b15c70122402.png"],
+  ["Robot",799,"https://img.sanishtech.com/u/79d10889065977ce73f49430ff87590d.png"],
+  ["Blocks",599,"https://img.sanishtech.com/u/fb7679075dea59aecc5f92e95c9fe851.png"],
+  ["Remote Car",1299,"https://img.sanishtech.com/u/c7411c1a2caf291aa80f215e332ac0f8.png"],
+  ["Puzzle",199,"https://img.sanishtech.com/u/060d8aa2be3b837634703c6da4b2675c.png"],
+  ["Helicopter",899,"https://img.sanishtech.com/u/60cf66920c06256372e2e5aaed3bc3f9.png"],
+  ["Train Set",999,"https://img.sanishtech.com/u/5cd5d7cb1c0ef81c338c80926c8cc771.png"],
+  ["Action Figure",699,"https://img.sanishtech.com/u/e284a7ed3c61b440ec76a80904bc8f40.png"],
+  ["Baby Toy",349,"https://img.sanishtech.com/u/7a82582b8ee26a606830fee4e94cdd33.png"],
+  ["Truck",449,"https://img.sanishtech.com/u/37fe53ebe2263c643c05a7585ed6c1ac.png"],
+  ["Soft Panda",549,"https://img.sanishtech.com/u/90a5f905289b04434960ae5c61e299f7.png"],
+  ["Doctor Kit",299,"https://img.sanishtech.com/u/831c6b12f66ba9a27ecc0e293d14adbc.png"],
+  ["Kitchen Set",699,"https://img.sanishtech.com/u/192c788fdb40abd706eda45cae48888b.png"],
+  ["Gun Toy",599,"https://img.sanishtech.com/u/d6268364f7832c0edf54616b8b5d33e3.png"],
+  ["Board Game",899,"https://img.sanishtech.com/u/87d98ad89b5ed32faddfcb862824698a.png"],
+  ["Rubik Cube",249,"https://img.sanishtech.com/u/00d8f0d2f72eeec1649a9a0cfe706972.png"],
+  ["Duck Toy",1,"https://img.sanishtech.com/u/21a507184d9a37d56e1eceda76a4c666.png"],
+];
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+const productDiv = document.getElementById("products");
+
+products.forEach(p => {
+  productDiv.innerHTML += `
+    <div class="card">
+      <img src="${p[2]}">
+      <h3>${p[0]}</h3>
+      <p>₹${p[1]}</p>
+      <button class="add" onclick="addToCart('${p[0]}',${p[1]})">Add</button>
+      <a href="https://www.amazon.in/s?k=${p[0]}" target="_blank">
+        <button class="buy">Buy</button>
+      </a>
+    </div>
+  `;
+});
+
+function addToCart(name, price) {
+  const item = cart.find(i => i.name === name);
+  if (item) {
+    item.qty++;
+  } else {
+    cart.push({ name, price, qty: 1 });
+  }
+  save();
+}
+
+function changeQty(index, delta) {
+  cart[index].qty += delta;
+  if (cart[index].qty <= 0) cart.splice(index, 1);
+  save();
+}
+
+function save() {
+  localStorage.setItem("cart", JSON.stringify(cart));
+  updateCart();
+}
+
+function updateCart() {
+  const list = document.getElementById("cartItems");
+  const totalEl = document.getElementById("total");
+  list.innerHTML = "";
+  let total = 0;
+
+  cart.forEach((item, i) => {
+    total += item.price * item.qty;
+    list.innerHTML += `
+      <li>
+        ${item.name} × ${item.qty} = ₹${item.price * item.qty}
+        <button class="qty-btn" onclick="changeQty(${i},1)">+</button>
+        <button class="qty-btn" onclick="changeQty(${i},-1)">−</button>
+      </li>`;
+  });
+
+  totalEl.textContent = total;
+}
+
+function checkout() {
+  window.location.href = "payment.html";
+}
+
+updateCart();
+</script>
+
+</body>
+</html>

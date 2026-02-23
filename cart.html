@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Your Cart</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: url("https://images.unsplash.com/photo-1601758125946-6ec2ef64daf8") center/cover fixed;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+.glass {
+    background: rgba(0,0,0,0.65);
+    backdrop-filter: blur(12px);
+    padding: 30px;
+    border-radius: 20px;
+    width: 420px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+ul {
+    list-style: none;
+    max-height: 260px;
+    overflow-y: auto;
+    margin-bottom: 15px;
+}
+
+li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255,255,255,0.1);
+    padding: 10px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.actions button {
+    border: none;
+    border-radius: 50%;
+    padding: 6px 10px;
+    cursor: pointer;
+    font-size: 14px;
+    margin-left: 5px;
+}
+
+.remove {
+    background: red;
+    color: white;
+}
+
+.wishlist {
+    background: pink;
+}
+
+.total {
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+    margin: 15px 0;
+}
+
+.main-btn {
+    width: 100%;
+    padding: 14px;
+    border-radius: 30px;
+    border: none;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.pay {
+    background: green;
+    color: white;
+}
+
+.clear {
+    background: gray;
+    color: white;
+}
+
+.back {
+    background: orange;
+    color: black;
+}
+</style>
+</head>
+
+<body>
+
+<div class="glass">
+    <h1>🛒 Your Cart</h1>
+
+    <ul id="cartList"></ul>
+
+    <div class="total">Total: ₹ <span id="total">0</span></div>
+
+    <button class="main-btn pay" onclick="goToPayment()">Proceed to Payment</button>
+    <button class="main-btn clear" onclick="clearCart()">Clear Cart</button>
+    <button class="main-btn back" onclick="goBack()">⬅ Back to Store</button>
+    <ul id="cartItems" style="list-style:none; padding:0;"></ul>
+<h3>Total: ₹ <span id="total">0</span></h3>
+<button class="checkout" onclick="checkout()">Checkout</button>
+
+</div>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function addToCart(name, price) {
+  const item = cart.find(p => p.name === name);
+  if (item) {
+    item.qty++;
+  } else {
+    cart.push({ name, price, qty: 1 });
+  }
+  saveCart();
+}
+
+function increase(name) {
+  cart.find(i => i.name === name).qty++;
+  saveCart();
+}
+
+function decrease(name) {
+  const item = cart.find(i => i.name === name);
+  if (item.qty > 1) {
+    item.qty--;
+  }
+  saveCart();
+}
+
+function removeItem(name) {
+  cart = cart.filter(i => i.name !== name);
+  saveCart();
+}
+
+function saveCart() {
+  localStorage.setItem("cart", JSON.stringify(cart));
+  updateCart();
+}
+
+function updateCart() {
+  const list = document.getElementById("cartItems");
+  const totalEl = document.getElementById("total");
+  list.innerHTML = "";
+  let total = 0;
+
+  cart.forEach(item => {
+    total += item.price * item.qty;
+    list.innerHTML += `
+      <li style="margin-bottom:10px;">
+        ${item.name} - ₹${item.price} × ${item.qty}
+        <button onclick="decrease('${item.name}')">➖</button>
+        <button onclick="increase('${item.name}')">➕</button>
+        <button onclick="removeItem('${item.name}')" style="color:red;">❌</button>
+      </li>
+    `;
+  });
+
+  totalEl.textContent = total;
+}
+
+function checkout() {
+  window.location.href = "payment.html";
+}
+
+updateCart();
+</script>
+
+
+</body>
+</html>

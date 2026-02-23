@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Thank You</title>
+<style>
+body {
+  margin:0;
+  min-height:100vh;
+  font-family:"Segoe UI", sans-serif;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: linear-gradient(135deg,#5f259f,#7b2cbf);
+  color:white;
+  flex-direction:column;
+  text-align:center;
+}
+h1 {
+  font-size:50px;
+  margin-bottom:10px;
+}
+p {
+  font-size:20px;
+}
+button {
+  margin-top:20px;
+  padding:12px 25px;
+  border:none;
+  border-radius:10px;
+  background:#fff;
+  color:#5f259f;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+}
+button:hover {
+  background:#eee;
+}
+</style>
+</head>
+<body>
+  <h1>🎉 Thank You!</h1>
+  <p>Your order has been placed successfully.</p>
+  <button onclick="goStore()">Back to Store</button>
+
+  <script>
+  function goStore(){
+    window.location.href="store.html";
+  }
+  </script>
+</body>
+</html>

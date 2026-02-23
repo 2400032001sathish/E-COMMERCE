@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* CARD */
+.login-box {
+    background: rgba(255,255,255,0.96);
+    padding: 35px;
+    width: 360px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+}
+
+/* AVATAR */
+.avatar {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: linear-gradient(to right, #667eea, #764ba2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 38px;
+    color: white;
+    margin: 0 auto 15px;
+}
+
+/* INPUTS */
+input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 14px;
+    border-radius: 25px;
+    border: 1px solid #ccc;
+}
+
+/* BUTTONS */
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    border-radius: 25px;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.main-btn {
+    background: linear-gradient(to right, #667eea, #764ba2);
+    color: white;
+}
+
+.google {
+    background: white;
+    color: #db4437;
+    border: 1px solid #db4437;
+}
+
+.facebook {
+    background: white;
+    color: #1877f2;
+    border: 1px solid #1877f2;
+}
+
+a {
+    color: #667eea;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* LOADING */
+.loading {
+    position: fixed;
+    inset: 0;
+    background: rgba(15,32,39,0.95);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    color: white;
+    z-index: 999;
+}
+
+.spinner {
+    width: 55px;
+    height: 55px;
+    border: 6px solid rgba(255,255,255,0.3);
+    border-top: 6px solid white;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOADING -->
+<div class="loading" id="loading">
+    <div class="spinner"></div>
+    <p id="loadingText">Logging in...</p>
+</div>
+
+<div class="login-box">
+    <div class="avatar">🔐</div>
+    <h2>Login</h2>
+
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+
+    <button class="main-btn" onclick="login()">Login</button>
+
+    <!-- REAL SOCIAL LOGIN -->
+    <button class="google" onclick="redirectGoogle()">🔴 Continue with Google</button>
+    <button class="facebook" onclick="redirectFacebook()">🔵 Continue with Facebook</button>
+
+    <p>Don’t have an account?
+        <a href="signup.html">Sign Up</a>
+    </p>
+</div>
+
+<script>
+function showLoading(text) {
+    document.getElementById("loading").style.display = "flex";
+    document.getElementById("loadingText").innerText = text;
+}
+
+/* NORMAL LOGIN */
+function login() {
+    const user = document.getElementById("username").value;
+    const pass = document.getElementById("password").value;
+
+    const savedUser = localStorage.getItem("username");
+    const savedPass = localStorage.getItem("password");
+
+    if (user === savedUser && pass === savedPass) {
+        showLoading("Logging in...");
+        setTimeout(() => {
+            window.location.href = "store.html";
+        }, 1500);
+    } else {
+        alert("Invalid credentials");
+    }
+}
+
+/* 🔴 GOOGLE REAL LOGIN */
+function redirectGoogle() {
+    showLoading("Redirecting to Google...");
+    setTimeout(() => {
+        window.location.href = "https://accounts.google.com/signin";
+    }, 1200);
+}
+
+/* 🔵 FACEBOOK REAL LOGIN */
+function redirectFacebook() {
+    showLoading("Redirecting to Facebook...");
+    setTimeout(() => {
+        window.location.href = "https://www.facebook.com/login/";
+    }, 1200);
+}
+</script>
+
+</body>
+</html>

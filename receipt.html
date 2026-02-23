@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Payment Receipt</title>
+
+<style>
+/* ===== BACKGROUND ===== */
+body{
+  margin:0;
+  min-height:100vh;
+  font-family: "Segoe UI", sans-serif;
+  background: linear-gradient(135deg,#5f259f,#7b2cbf);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+/* ===== CARD ===== */
+.card{
+  width:360px;
+  background:#fff;
+  border-radius:18px;
+  box-shadow:0 25px 60px rgba(0,0,0,.35);
+  overflow:hidden;
+}
+
+/* ===== HEADER ===== */
+.header{
+  background:#5f259f;
+  color:#fff;
+  padding:18px;
+  text-align:center;
+}
+
+.header h2{
+  margin:0;
+}
+
+.success{
+  font-size:40px;
+  margin-top:5px;
+}
+
+/* ===== BODY ===== */
+.content{
+  padding:20px;
+}
+
+.row{
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:10px;
+  font-size:14px;
+}
+
+.items li{
+  list-style:none;
+  display:flex;
+  justify-content:space-between;
+  padding:8px 0;
+  border-bottom:1px dashed #ddd;
+}
+
+/* ===== TOTAL ===== */
+.total{
+  display:flex;
+  justify-content:space-between;
+  font-size:18px;
+  font-weight:bold;
+  margin-top:15px;
+  color:#5f259f;
+}
+
+/* ===== BUTTON ===== */
+button{
+  width:100%;
+  padding:12px;
+  margin-top:20px;
+  border:none;
+  border-radius:10px;
+  background:#5f259f;
+  color:#fff;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#4a1d82;
+}
+
+/* ===== FOOTER ===== */
+.footer{
+  text-align:center;
+  font-size:12px;
+  color:#777;
+  margin-top:12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <div class="header">
+    <div class="success">✔</div>
+    <h2>Payment Successful</h2>
+  </div>
+
+  <div class="content">
+    <div class="row">
+      <span>Order ID</span>
+      <span id="orderId"></span>
+    </div>
+
+    <div class="row">
+      <span>Date</span>
+      <span id="date"></span>
+    </div>
+
+    <hr>
+
+    <ul class="items" id="items"></ul>
+
+    <div class="total">
+      <span>Total Paid</span>
+      <span>₹<span id="total">0</span></span>
+    </div>
+
+    <!-- Updated button -->
+    <button onclick="finish()">Next → Thank You</button>
+
+    <div class="footer">
+      Powered by Mini E-Commerce
+    </div>
+  </div>
+
+</div>
+
+<script>
+const cart = JSON.parse(localStorage.getItem("cart")) || [];
+const itemsList = document.getElementById("items");
+let total = 0;
+
+// Order ID & Date
+document.getElementById("orderId").textContent =
+  "ORD" + Math.floor(Math.random()*1000000);
+document.getElementById("date").textContent =
+  new Date().toLocaleString();
+
+// Cart Items
+cart.forEach(item=>{
+  const li=document.createElement("li");
+  li.innerHTML=`<span>${item.name}</span><span>₹${item.price}</span>`;
+  itemsList.appendChild(li);
+  total+=item.price;
+});
+
+document.getElementById("total").textContent = total;
+
+// clear cart
+localStorage.removeItem("cart");
+
+// Go to thankyou page
+function finish(){
+  window.location.href="thankyou.html";
+}
+</script>
+
+</body>
+</html>
